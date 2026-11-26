@@ -1,0 +1,133 @@
+======================================================================
+Q2  CODE VERIFICATION - analytical solutions
+======================================================================
+Test 1: homogeneous sphere, mean density of Mars = 3934.0 kg/m^3
+  N=    30  dr= 112.983 km   rel.err M=4.94e-02  g=4.94e-02  p_c=6.22e-02  MoI=1.42e-01
+  N=   100  dr=  33.895 km   rel.err M=1.50e-02  g=1.50e-02  p_c=1.95e-02  MoI=4.07e-02
+  N=   300  dr=  11.298 km   rel.err M=4.99e-03  g=4.99e-03  p_c=6.60e-03  MoI=1.34e-02
+  N=  1000  dr=   3.389 km   rel.err M=1.50e-03  g=1.50e-03  p_c=1.99e-03  MoI=4.01e-03
+  N=  3000  dr=   1.130 km   rel.err M=5.00e-04  g=5.00e-04  p_c=6.66e-04  MoI=1.33e-03
+  N= 10000  dr=   0.339 km   rel.err M=1.50e-04  g=1.50e-04  p_c=2.00e-04  MoI=4.00e-04
+  N= 30000  dr=   0.113 km   rel.err M=5.00e-05  g=5.00e-05  p_c=6.67e-05  MoI=1.33e-04
+  N=100000  dr=   0.034 km   rel.err M=1.50e-05  g=1.50e-05  p_c=2.00e-05  MoI=4.00e-05
+
+Test 2: two-layer sphere, core 1675 km / 6900 kg/m^3, mantle 3500 kg/m^3
+  analytical: M = 6.37833e+23 kg, MoI = 0.36828, p_CMB = 19.590 GPa, p_c = 38.262 GPa
+  N=    30  rel.err M=5.11e-02  p_CMB=5.98e-02  p_c=1.13e-01  MoI=1.38e-01
+  N=   100  rel.err M=1.29e-02  p_CMB=1.25e-02  p_c=2.92e-02  MoI=3.80e-02
+  N=   300  rel.err M=3.94e-03  p_CMB=3.39e-03  p_c=9.00e-03  MoI=1.23e-02
+  N=  1000  rel.err M=1.13e-03  p_CMB=9.02e-04  p_c=2.59e-03  MoI=3.66e-03
+  N=  3000  rel.err M=4.52e-04  p_CMB=4.70e-04  p_c=1.07e-03  MoI=1.26e-03
+  N= 10000  rel.err M=1.49e-04  p_CMB=1.72e-04  p_c=3.57e-04  MoI=3.86e-04
+  N= 30000  rel.err M=3.83e-05  p_CMB=3.12e-05  p_c=8.81e-05  MoI=1.22e-04
+  N=100000  rel.err M=1.23e-05  p_CMB=1.11e-05  p_c=2.85e-05  MoI=3.71e-05
+
+observed order of convergence: test 1 = 1.00, test 2 = 0.99 (Euler: 1)
+run time of one propagation with N = 10 000: 0.20 ms
+
+======================================================================
+Q3  MODEL 1 - homogeneous layers incl. molten basal layer (BML)
+    least-known parameter = core radius
+======================================================================
+
+min : r_core = 1645 km (BML top 1795 km) -> rho_core = 7058 kg/m^3, mantle scale = 1.0075 (UM 3476, TZ 3778 kg/m^3)
+      M = 6.41691e23 kg, MoI = 0.36350, g_s = 3.7279 m/s^2, P_top-BML = 19.01 GPa, P_CMB = 20.96 GPa, P_c = 39.80 GPa, core mass fraction = 0.205
+
+mean: r_core = 1675 km (BML top 1825 km) -> rho_core = 6917 kg/m^3, mantle scale = 1.0060 (UM 3471, TZ 3773 kg/m^3)
+      M = 6.41691e23 kg, MoI = 0.36350, g_s = 3.7279 m/s^2, P_top-BML = 18.65 GPa, P_CMB = 20.60 GPa, P_c = 39.36 GPa, core mass fraction = 0.212
+
+max : r_core = 1705 km (BML top 1855 km) -> rho_core = 6783 kg/m^3, mantle scale = 1.0045 (UM 3466, TZ 3767 kg/m^3)
+      M = 6.41691e23 kg, MoI = 0.36350, g_s = 3.7279 m/s^2, P_top-BML = 18.29 GPa, P_CMB = 20.24 GPa, P_c = 38.93 GPa, core mass fraction = 0.219
+
+solid mantle (no BML), r_core = 1830 km -> rho_core = 6375, mantle scale = 0.9988, P_CMB = 18.59 GPa, P_c = 37.61 GPa, core mass fraction = 0.255
+
+Sensitivity (densities of the mean model fixed, core radius varied, BML moves with the core):
+  dM/dr_c   = 1.120e+20 kg per km  (0.0175 % per km)
+  dMoI/dr_c = -3.471e-05 per km
+  core radius change that moves the MoI by its 1-sigma error: 34.6 km
+
+run time Model 1 (3 fits + sensitivity sweep): 1.0 s
+
+======================================================================
+Q4-Q6  MODEL 2 - thermal structure + EoS (core radius 1675 km, molten layer 150 km)
+======================================================================
+
+Q4 Rayleigh numbers (Ra_crit = 1000):
+  Crust            D=   50.0 km  rho=  2900  g=3.72  kappa=1.03e-06  dT=  1440 K  Ra=5.63e-03  conductive
+  Lithosphere      D=  450.0 km  rho=  3471  g=3.57  kappa=9.60e-07  dT=  1440 K  Ra=5.08e+01  conductive
+  Upper mantle     D=  550.0 km  rho=  3471  g=3.32  kappa=9.60e-07  dT=   200 K  Ra=2.40e+04  convective
+  Transition zone  D=  514.5 km  rho=  3773  g=3.19  kappa=8.84e-07  dT=   200 K  Ra=1.85e+04  convective
+  Molten layer     D=  150.0 km  rho=  4050  g=3.21  kappa=3.29e-07  dT=    50 K  Ra=3.33e+23  convective
+  Core             D= 1675.0 km  rho=  6917  g=1.62  kappa=4.63e-06  dT=    50 K  Ra=2.27e+27  convective
+
+Thermal boundary layer at the base of the solid mantle: delta = D (Ra_c/Ra)^(1/3)
+
+min : T_CMB = 1950 K  ->  T_centre = 2242 K
+  fitted: rho0_core = 5752 kg/m^3 (at 0 GPa, 1811 K), mantle scale = 1.0107 (rho0 UM = 3436, TZ = 3689)
+  converged in 12 iterations
+  M = 6.41691e23 kg, MoI = 0.36350, g_s = 3.7279
+  P_top-BML = 18.78 GPa, P_CMB = 20.70 GPa, P_c = 39.33 GPa
+  T top of molten layer = 1919 K, mantle above TBL = 1763 K, TBL jump = 156 K, TBL thickness = 202.9 km
+  lid heat flux = 11.1 mW/m^2
+  core density 6611 (CMB) - 7065 (centre), mean 6803 kg/m^3;  molten layer 4027-4074 kg/m^3
+
+mean: T_CMB = 2100 K  ->  T_centre = 2414 K
+  fitted: rho0_core = 5790 kg/m^3 (at 0 GPa, 1811 K), mantle scale = 1.0107 (rho0 UM = 3436, TZ = 3689)
+  converged in 12 iterations
+  M = 6.41691e23 kg, MoI = 0.36350, g_s = 3.7279
+  P_top-BML = 18.78 GPa, P_CMB = 20.70 GPa, P_c = 39.33 GPa
+  T top of molten layer = 2067 K, mantle above TBL = 1768 K, TBL jump = 299 K, TBL thickness = 163.3 km
+  lid heat flux = 11.1 mW/m^2
+  core density 6614 (CMB) - 7063 (centre), mean 6805 kg/m^3;  molten layer 4028-4073 kg/m^3
+
+max : T_CMB = 2840 K  ->  T_centre = 3265 K
+  fitted: rho0_core = 5980 kg/m^3 (at 0 GPa, 1811 K), mantle scale = 1.0108 (rho0 UM = 3437, TZ = 3689)
+  converged in 12 iterations
+  M = 6.41691e23 kg, MoI = 0.36350, g_s = 3.7279
+  P_top-BML = 18.77 GPa, P_CMB = 20.69 GPa, P_c = 39.32 GPa
+  T top of molten layer = 2795 K, mantle above TBL = 1774 K, TBL jump = 1021 K, TBL thickness = 108.5 km
+  lid heat flux = 11.1 mW/m^2
+  core density 6631 (CMB) - 7049 (centre), mean 6810 kg/m^3;  molten layer 4029-4072 kg/m^3
+
+Model 2 step doubling: dM = 6.14e-03 %, dP_c = 2.14e-02 %, dMoI = 1.74e-02 %
+run time Model 2 (3 fitted scenarios): 9.0 s
+
+--- Model 2 parameter-uncertainty runs (mean T_CMB, refitted each time) ---
+  reference                mean rho_core =   6805  rho0_core =   5790  mantle scale = 1.0107  P_c = 39.33 GPa  P_CMB = 20.70 GPa  T_c = 2414 K  (M err 3.5e-08, MoI 0.36350)
+  Tp 1600 K                mean rho_core =   6802  rho0_core =   5789  mantle scale = 1.0096  P_c = 39.32 GPa  P_CMB = 20.70 GPa  T_c = 2414 K  (M err 1.2e-06, MoI 0.36350)
+  Tp 1700 K                mean rho_core =   6807  rho0_core =   5792  mantle scale = 1.0118  P_c = 39.34 GPa  P_CMB = 20.70 GPa  T_c = 2414 K  (M err 3.7e-08, MoI 0.36350)
+  lid 400 km               mean rho_core =   6789  rho0_core =   5778  mantle scale = 1.0136  P_c = 39.26 GPa  P_CMB = 20.72 GPa  T_c = 2414 K  (M err 1.6e-08, MoI 0.36350)
+  lid 600 km               mean rho_core =   6816  rho0_core =   5800  mantle scale = 1.0081  P_c = 39.38 GPa  P_CMB = 20.69 GPa  T_c = 2415 K  (M err 6.5e-09, MoI 0.36350)
+  molten layer 135 km      mean rho_core =   6808  rho0_core =   5794  mantle scale = 1.0108  P_c = 39.34 GPa  P_CMB = 20.69 GPa  T_c = 2415 K  (M err 3.4e-08, MoI 0.36350)
+  molten layer 165 km      mean rho_core =   6801  rho0_core =   5787  mantle scale = 1.0107  P_c = 39.32 GPa  P_CMB = 20.71 GPa  T_c = 2414 K  (M err 3.5e-08, MoI 0.36350)
+  molten layer 4000 kg/m3  mean rho_core =   6816  rho0_core =   5800  mantle scale = 1.0109  P_c = 39.37 GPa  P_CMB = 20.68 GPa  T_c = 2415 K  (M err 3.5e-08, MoI 0.36350)
+  molten layer 4100 kg/m3  mean rho_core =   6793  rho0_core =   5781  mantle scale = 1.0106  P_c = 39.29 GPa  P_CMB = 20.72 GPa  T_c = 2414 K  (M err 3.5e-08, MoI 0.36350)
+  crust 40 km              mean rho_core =   6829  rho0_core =   5810  mantle scale = 1.0081  P_c = 39.45 GPa  P_CMB = 20.68 GPa  T_c = 2416 K  (M err 1.5e-08, MoI 0.36350)
+  crust 70 km              mean rho_core =   6755  rho0_core =   5750  mantle scale = 1.0162  P_c = 39.09 GPa  P_CMB = 20.74 GPa  T_c = 2412 K  (M err 3.4e-08, MoI 0.36350)
+  range of mean core density: 6755 - 6829 kg/m^3
+run time Model 2 uncertainty runs: 41.4 s
+
+======================================================================
+Q7  MODEL 3 - BurnMan (incl. molten basal layer)
+======================================================================
+inputs from Model 2 (mean): T_CMB = 2100 K, T top of molten layer = 2067 K, mean pressure of molten layer = 19.71 GPa
+
+M3a  pure liquid Fe, r_core of Model 2: r_core = 1675.0 km, light-element density deficit = 0.0 %, mantle Mg# = 0.750
+  M = 6.90413e23 kg, MoI = 0.34924, g_s = 4.0109
+  P_CMB = 24.39 GPa, P_c = 55.42 GPa, T_CMB = 2100 K, T_c = 2527 K, mean core density = 8699 kg/m^3, mean molten-layer density = 4153 kg/m^3
+
+M3b  pure liquid Fe, core radius fitted to mass: r_core = 1346.9 km, light-element density deficit = 0.0 %, mantle Mg# = 0.750
+  M = 6.41690e23 kg, MoI = 0.36484, g_s = 3.7279
+  P_CMB = 24.73 GPa, P_c = 43.92 GPa, T_CMB = 2100 K, T_c = 2376 K, mean core density = 8571 kg/m^3, mean molten-layer density = 4171 kg/m^3
+  Newton 0: f = 0.2000, Mg# = 0.8000, misfit M = 1.82e-04, MoI = 1.31e-03
+  Newton 1: f = 0.1951, Mg# = 0.8080, misfit M = 2.35e-06, MoI = -8.64e-07
+
+M3c  light elements + mantle Mg# fitted to M and MoI: r_core = 1675.0 km, light-element density deficit = 19.5 %, mantle Mg# = 0.808
+  M = 6.41692e23 kg, MoI = 0.36350, g_s = 3.7279
+  P_CMB = 20.73 GPa, P_c = 39.21 GPa, T_CMB = 2100 K, T_c = 2390 K, mean core density = 6758 kg/m^3, mean molten-layer density = 4051 kg/m^3
+
+Model 3 resolution doubling: dM = 2.74e-05 %, dP_c = 8.26e-05 %, dMoI = 5.35e-06 %
+
+run time Model 3 (BurnMan, all fits): 7230 s
+
+total run time: 7283 s

@@ -1,0 +1,19 @@
+name,value,unit,description,source
+R_MARS,3389500.0,m,mean radius,"Sohl et al. 2005, Table 1"
+GM,42828371900000.0,m3/s2,gravitational parameter,"Sohl et al. 2005, Table 1"
+G,6.6743e-11,m3/kg/s2,gravitational constant,CODATA 2018
+MOI_OBS,0.3635,-,mean moment of inertia factor,Sohl et al. 2005
+MOI_ERR,0.0012,-,1-sigma uncertainty of MoI,Sohl et al. 2005
+T_SURF,210.0,K,mean surface temperature,Plesa et al. 2018
+T_POT,1650.0,K,mantle potential temperature (1600-1700 K),Khan et al. 2021
+R_LID,2889500.0,m,base of stagnant lid (400-600 km depth),Khan et al. 2021
+R_CRUST,3339500.0,m,base of crust (39-72 km thick-crust model),Knapmeyer-Endrun et al. 2021
+R_TZ,2339500.0,m,olivine-wadsleyite transition (~1050 km depth),Staehler et al. 2021
+D_BML,150000.0,m,molten layer thickness (150 +- 15 km),Khan et al. 2023
+RHO_BML,4050.0,kg/m3,molten layer density (4050 +- 50),Khan et al. 2023
+R_CORE_min,1645000.0,m,core radius 1675 - 30 km,Khan et al. 2023
+R_CORE_mean,1675000.0,m,core radius,Khan et al. 2023
+R_CORE_max,1705000.0,m,core radius 1675 + 30 km,Khan et al. 2023
+T_CMB_min,1950.0,K,CMB temperature 1900-2000 K,Staehler et al. 2021
+T_CMB_mean,2100.0,K,"CMB condition 19 GPa, 2100 K",Khan et al. 2023
+T_CMB_max,2840.0,K,present-day core temperature,Samuel et al. 2023
