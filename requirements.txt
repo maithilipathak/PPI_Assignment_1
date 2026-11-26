@@ -1,0 +1,8 @@
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+numba>=0.61
+cvxpy>=1.3
+sympy>=1.12
+# burnman: install separately with  python -m pip install burnman --no-deps
+#          (its metadata pins numba<0.60, which does not exist for Python 3.13)
